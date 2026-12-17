@@ -1,0 +1,110 @@
+:root {
+    --fundo: #1e2a2f;
+    --painel: #2b3b42;
+    --fechada: #8aa4ad;
+    --fechada-borda: #a9c0c8;
+    --aberta: #d9e4e8;
+    --texto: #eef3f5;
+    --destaque: #f2b134;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    background: var(--fundo);
+    color: var(--texto);
+}
+
+main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 24px 16px;
+}
+
+h1 { margin: 0 0 16px; font-size: 1.6rem; }
+
+.barra, .info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+select, .barra button, #modo {
+    font: inherit;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid #4a5f68;
+    background: var(--painel);
+    color: var(--texto);
+    cursor: pointer;
+}
+
+#modo[aria-pressed="true"] {
+    background: var(--destaque);
+    color: #1e2a2f;
+    border-color: var(--destaque);
+}
+
+select:focus-visible, button:focus-visible {
+    outline: 2px solid var(--destaque);
+    outline-offset: 2px;
+}
+
+.msg {
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+.ganhou { background: #2e7d4f; }
+.perdeu { background: #a33a3a; }
+
+#tabuleiro { overflow-x: auto; padding-bottom: 8px; }
+
+.grade {
+    display: grid;
+    grid-template-columns: repeat(var(--colunas), 30px);
+    gap: 2px;
+    width: max-content;
+    margin: 0 auto;
+}
+
+.celula {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    font: 700 15px system-ui, sans-serif;
+    border: 2px solid var(--fechada-borda);
+    border-radius: 3px;
+    background: var(--fechada);
+    color: #1e2a2f;
+    cursor: pointer;
+    user-select: none;
+}
+
+.celula:hover:not(:disabled) { filter: brightness(1.12); }
+
+.celula.aberta {
+    background: var(--aberta);
+    border-color: var(--aberta);
+    cursor: default;
+}
+
+.celula:disabled { cursor: default; opacity: 1; }
+.celula.mina { background: #c9d3d6; border-color: #c9d3d6; }
+.celula.explodiu { background: #e0584f; border-color: #e0584f; }
+
+.n1 { color: #1d4ed8; }
+.n2 { color: #15803d; }
+.n3 { color: #c62828; }
+.n4 { color: #4c1d95; }
+.n5 { color: #7f1d1d; }
+.n6 { color: #0f766e; }
+.n7 { color: #111827; }
+.n8 { color: #6b7280; }
+
+.dica { font-size: .85rem; color: #9fb3bb; text-align: center; }
